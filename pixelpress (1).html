@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ПиксельПресс — новости Epic Games и PlayStation</title>
+<style>
+:root{
+  --bg:#0b0e17; --bg2:#121627; --card:#161b2e; --card2:#1b2140;
+  --txt:#e8ecf8; --muted:#9aa3c0; --acc:#00d4ff; --acc2:#ff4d8d;
+  --gold:#ffd166; --green:#3ddc84; --border:rgba(255,255,255,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:linear-gradient(180deg,#0b0e17 0%,#0e1222 60%,#131a33 100%);color:var(--txt);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{padding:26px 0 18px;border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+header::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(600px 200px at 15% 0%,rgba(0,212,255,.12),transparent),
+  radial-gradient(600px 200px at 85% 0%,rgba(255,77,141,.10),transparent);pointer-events:none}
+.logo{font-size:34px;font-weight:800;letter-spacing:.5px;background:linear-gradient(90deg,var(--acc),#7c5cff,var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+.logo .px{opacity:.85}
+.tagline{color:var(--muted);margin-top:6px;font-size:14px}
+.datebadge{position:absolute;top:28px;right:20px;background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:8px 14px;font-size:13px;color:var(--muted)}
+.datebadge b{color:var(--txt)}
+nav{display:flex;gap:10px;margin:18px 0 8px;flex-wrap:wrap}
+nav a{color:var(--txt);text-decoration:none;padding:8px 16px;border-radius:20px;background:var(--card);border:1px solid var(--border);font-size:14px;transition:.2s}
+nav a:hover{background:var(--card2);border-color:var(--acc);transform:translateY(-2px)}
+section{margin:34px 0}
+h2{font-size:24px;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:4px;height:24px;border-radius:3px;background:linear-gradient(180deg,var(--acc),var(--acc2))}
+.sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;transition:.25s;position:relative}
+.card:hover{transform:translateY(-4px);border-color:rgba(0,212,255,.4);box-shadow:0 12px 32px rgba(0,0,0,.45)}
+.tags{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tag{font-size:11px;padding:4px 10px;border-radius:12px;font-weight:600;letter-spacing:.4px}
+.tag.egs{background:rgba(0,212,255,.12);color:var(--acc);border:1px solid rgba(0,212,255,.3)}
+.tag.ps{background:rgba(124,92,255,.14);color:#a78bff;border:1px solid rgba(124,92,255,.35)}
+.tag.hot{background:rgba(255,77,141,.14);color:var(--acc2);border:1px solid rgba(255,77,141,.35)}
+.tag.free{background:rgba(61,220,132,.14);color:var(--green);border:1px solid rgba(61,220,132,.35)}
+.card h3{font-size:18px;line-height:1.35;margin-bottom:10px}
+.card p{color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:14px}
+.src{font-size:12px;color:var(--muted);border-top:1px solid var(--border);padding-top:10px}
+.src a{color:var(--acc);text-decoration:none}
+.src a:hover{text-decoration:underline}
+.price{font-size:13px;font-weight:700;color:var(--green);margin-bottom:8px;display:inline-block}
+.deadline{font-size:12px;color:var(--gold);margin-bottom:8px}
+.hero{background:linear-gradient(135deg,rgba(0,212,255,.10),rgba(124,92,255,.12),rgba(255,77,141,.10));border:1px solid rgba(0,212,255,.25)}
+.hero h3{font-size:22px}
+.timeline{list-style:none;position:relative;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--acc),var(--acc2))}
+.timeline li{position:relative;padding:12px 0;border-bottom:1px dashed var(--border)}
+.timeline li:last-child{border-bottom:none}
+.timeline li::before{content:"";position:absolute;left:-24px;top:18px;width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc)}
+.timeline b{color:var(--txt)}
+.timeline span{color:var(--muted);font-size:14px}
+.when{font-size:12px;color:var(--gold);font-weight:700}
+.btn{display:inline-block;padding:12px 24px;border-radius:12px;text-decoration:none;font-weight:700;font-size:14px;transition:.2s;margin:6px 8px 0 0}
+.btn.egs{background:linear-gradient(90deg,#0074e4,#00a8ff);color:#fff}
+.btn.ps{background:linear-gradient(90deg,#00439c,#0072f5);color:#fff}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,120,220,.35)}
+.stores{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;margin-top:10px}
+.stores p{color:var(--muted);font-size:14px;margin-bottom:6px}
+footer{margin-top:50px;padding:24px 0;border-top:1px solid var(--border);color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:640px){.logo{font-size:26px}.datebadge{position:static;display:inline-block;margin-top:10px}h2{font-size:20px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="logo">Пиксель<span class="px">Пресс</span></span>
+    <div class="tagline">Игровые новости: Epic Games Store и PlayStation · свежее за эту неделю</div>
+    <div class="datebadge">Пятница, <b>27 ноября 2026</b></div>
+    <nav>
+      <a href="#epic">Epic Games Store</a>
+      <a href="#playstation">PlayStation</a>
+      <a href="#psplus">PS Plus</a>
+      <a href="#calendar">Календарь игрока</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section id="epic">
+  <h2>Epic Games Store</h2>
+  <div class="sub">Раздачи, подписки и свежие анонсы бесплатного</div>
+  <div class="grid">
+    <div class="card">
+      <div class="tags"><span class="tag egs">EPIC</span><span class="tag free">БЕСПЛАТНО</span></div>
+      <h3>Bread & Fred раздаётся бесплатно и навсегда</h3>
+      <div class="deadline">⏳ Раздача активна до 3 декабря</div>
+      <p>Кооперативный платформер про пингвинов доступен в Epic Games Store за ноль рублей. Забирайте сейчас — дальше в очереди на раздачу Strange Antiquities.</p>
+      <div class="src">Источник: <a href="https://4pda.to/2026/11/27/463819/epic_games_store_razdayot_neobychnyj_platformer_besplatno_i_navsegda/">4PDA</a></div>
+    </div>
+    <div class="card">
+      <div class="tags"><span class="tag egs">PRIME GAMING</span><span class="tag free">БЕСПЛАТНО</span></div>
+      <h3>Подписчикам Prime отдают Werewolf: Earthblood и CLeM</h3>
+      <p>November-парад продолжается: обладателям Amazon Prime достаются экшен про оборотней и атмосферный квест. За ноябрь EGS успел раздать Alien: Isolation, Knightica, Mark of the Deep и ещё полдюжины игр.</p>
+      <div class="src">Источник: <a href="https://showgamer.com/news/9438-epic-games-store-besplatno-otdaet-srazu-tri-igry-no-est-nyuans">ShowGamer</a></div>
+    </div>
+    <div class="card">
+      <div class="tags"><span class="tag egs">ИТОГИ МЕСЯЦА</span></div>
+      <h3>Ноябрь в EGS: шесть раздач за месяц</h3>
+      <p>Alien: Isolation, Knightica, Mark of the Deep и другие хиты ушли в библиотеки игроков бесплатно и навсегда — Epic продолжает свою еженедельную программу без сбоев.</p>
+      <div class="src">Источник: <a href="https://4pda.to/2026/11/27/463819/epic_games_store_razdayot_neobychnyj_platformer_besplatno_i_navsegda/">4PDA</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="playstation">
+  <h2>PlayStation</h2>
+  <div class="sub">Консольные рекорды и большие анонсы</div>
+  <div class="grid">
+    <div class="card hero">
+      <div class="tags"><span class="tag ps">PLAYSTATION</span><span class="tag hot">РЕКОРД</span></div>
+      <h3>GTA VI — крупнейший старт за пять поколений консолей</h3>
+      <p><b>39 миллионов игроков</b> за первые дни после релиза. Rockstar зафиксировал исторический запуск, а Sony подводит итоги беспрецедентного дежюва.</p>
+      <div class="src">Источник: <a href="https://gamemag.ru/news/platform/ps5">Gamemag</a></div>
+    </div>
+    <div class="card">
+      <div class="tags"><span class="tag ps">АНОНС</span></div>
+      <h3>Sony начала рекламную кампанию Intergalactic</h3>
+      <p>The Heretic Prophet от Naughty Dog выходит в <b>2027 году</b>, и Sony уже разворачивает промо — свежие материалы появляются в сети.</p>
+      <div class="src">Источник: <a href="https://ixbt.games/news/2026/11/26/sony-uze-nacala-reklamirovat-intergalactic-the-heretic-prophet.html">IXBT Games</a></div>
+    </div>
+    <div class="card">
+      <div class="tags"><span class="tag ps">СОТРУДНИЧЕСТВО</span></div>
+      <h3>CD Projekt RED и Sony заключили маркетинговый союз</h3>
+      <p>Партнёрство выстраивается вокруг «Ведьмака 4» — похожая схема уже работала с франшизой Cyberpunk на релизе Phantom Liberty.</p>
+      <div class="src">Источник: <a href="https://gamemag.ru/news/platform/ps5">Gamemag</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="psplus">
+  <h2>PS Plus: ноябрьская подборка</h2>
+  <div class="sub">Что раздают подписчикам прямо сейчас</div>
+  <div class="grid">
+    <div class="card">
+      <div class="tags"><span class="tag ps">PS PLUS</span><span class="tag free">БЕСПЛАТНО</span></div>
+      <h3>Ноябрь: Dead Island 2, Tomb Raider IV–VI, Monster Train 2</h3>
+      <p>Три игры в обязательной выдаче месяца — зомби-экшен, ремастеры классических расхождений и карточная стратегия.</p>
+      <div class="src">Источник: <a href="https://cybersport.metaratings.ru/articles/kakie-igry-razdayut-dlya-ps-plus-v-noyabre-2026-goda/">Metaratings</a></div>
+    </div>
+    <div class="card">
+      <div class="tags"><span class="tag ps">CATALOG EXTRA</span></div>
+      <h3>Death Stranding 2 вошла в каталог Extra</h3>
+      <p>Приятный бонус для подписчиков — игра доступна <b>с русской озвучкой</b>. Успейте подключиться к библиотеке Extra.</p>
+      <div class="src">Источник: <a href="https://cybersport.metaratings.ru/articles/kakie-igry-razdayut-dlya-ps-plus-v-noyabre-2026-goda/">Metaratings</a></div>
+    </div>
+    <div class="card">
+      <div class="tags"><span class="tag ps">УХОДЯТ</span><span class="tag hot">⚠ ВАЖНО</span></div>
+      <h3>GTA 5 и Red Dead Redemption 2 покидают подписку</h3>
+      <p>Два мейджора Rockstar удалены из каталога PS Plus — если не успели пройти, стоит поторопиться или купить игру в акции.</p>
+      <div class="src">Источник: <a href="https://cybersport.metaratings.ru/articles/kakie-igry-razdayut-dlya-ps-plus-v-noyabre-2026-goda/">Metaratings</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="calendar">
+  <h2>Календарь игрока</h2>
+  <div class="sub">Ключевые даты, которые нельзя пропустить</div>
+  <div class="card">
+    <ul class="timeline">
+      <li><span class="when">Сегодня — 3 декабря</span><br><b>Bread & Fred</b> — <span>последний день бесплатной раздачи в Epic Games Store</span></li>
+      <li><span class="when">Каждую пятницу</span><br><b>Новые раздачи Epic</b> — <span>свежая игра бесплатно и навсегда, замена в 18:00 МСК</span></li>
+      <li><span class="when">Ноябрь 2026</span><br><b>PS Plus: выдача месяца</b> — <span>Dead Island 2, Tomb Raider Remastered, Monster Train 2</span></li>
+      <li><span class="when">2027 год</span><br><b>Intergalactic: The Heretic Prophet</b> — <span>релиз нового проекта Naughty Dog</span></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="stores">
+    <h2 style="font-size:20px">Официальные магазины</h2>
+    <p>Раздачи и новинки — только у первоисточника:</p>
+    <a class="btn egs" href="https://store.epicgames.com/ru/free-games" target="_blank">Epic Games Store — бесплатные игры →</a>
+    <a class="btn ps" href="https://store.playstation.com/ru-ru/pages/ps-plus" target="_blank">PlayStation Store — PS Plus →</a>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  ПиксельПресс © 2026 · Все новости подписаны источниками · Раздачи Epic обновляются каждую пятницу
+</footer>
+<script>
+// Плавный скролл по навигации
+document.querySelectorAll('nav a').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
